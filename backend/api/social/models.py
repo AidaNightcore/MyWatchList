@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+from datetime import datetime
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
 
 from sqlalchemy.orm import relationship
 
@@ -24,4 +28,20 @@ class Reply(db.Model):
 
     # Relationships
     topic = relationship('Topic', back_populates='replies')
+<<<<<<< HEAD
     user = relationship('User', back_populates='replies')
+=======
+    user = relationship('User', back_populates='replies')
+
+class Report(db.Model):
+    __tablename__ = 'Report'
+    id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    reporterID = db.Column(db.Integer, db.ForeignKey('User.id'), nullable=True)
+    reportedUserID = db.Column(db.Integer, db.ForeignKey('User.id'), nullable=True)
+    replyID = db.Column(db.Integer, db.ForeignKey('Reply.id'), nullable=True)
+    createdAt = db.Column(db.DateTime, default=datetime.utcnow)
+
+    reporter = db.relationship('User', foreign_keys=[reporterID])
+    reported_user = db.relationship('User', foreign_keys=[reportedUserID])
+    reply = db.relationship('Reply')
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c

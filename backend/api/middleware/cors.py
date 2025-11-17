@@ -1,7 +1,10 @@
 from functools import wraps
 from flask import request, jsonify, g, current_app
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
 def cors_middleware():
     def decorator(fn):
         @wraps(fn)

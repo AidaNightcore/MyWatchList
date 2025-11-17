@@ -1,8 +1,19 @@
 import secrets
+<<<<<<< HEAD
 from datetime import datetime, timedelta
 from api.common.database import db
 from .models import User, RefreshToken
 import re
+=======
+from datetime import datetime, timedelta, timezone
+from api.common.database import db
+from .models import User, RefreshToken
+import re
+from api.common.email_service import (
+    send_account_creation_email,
+)
+from ..watchlist.models import Watchlist
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
 
 
 class AuthService:
@@ -46,7 +57,15 @@ class AuthService:
         )
         new_user.set_password(data['password'])
         db.session.add(new_user)
+<<<<<<< HEAD
         db.session.commit()
+=======
+        db.session.flush()
+        new_user.createdAt=datetime.now(timezone.utc)
+        watchlist = Watchlist(userID=new_user.id)
+        db.session.commit()
+        send_account_creation_email(new_user)
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
         return new_user
 
     @staticmethod
@@ -71,13 +90,18 @@ class AuthService:
             return None
 
         if user and user.check_password(data['password']):
+<<<<<<< HEAD
             user.last_login = datetime.utcnow()
+=======
+            user.lastLogin = datetime.now(timezone.utc)
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
             db.session.commit()
             return user
         return None
 
     @staticmethod
     def create_refresh_token(user):
+<<<<<<< HEAD
         RefreshToken.query.filter_by(user_id=user.id).update({"revoked": True})
 
         token = secrets.token_urlsafe(128)
@@ -87,6 +111,17 @@ class AuthService:
             user_id=user.id,
             token=token,
             expires_at=expires_at
+=======
+        RefreshToken.query.filter_by(userID=user.id).update({"revoked": True})
+
+        token = secrets.token_urlsafe(128)
+        expiresAt = datetime.now(timezone.utc) + timedelta(days=30)
+
+        refresh_token = RefreshToken(
+            userID=user.id,
+            token=token,
+            expiresAt=expiresAt
+>>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
         )
         db.session.add(refresh_token)
         db.session.commit()
