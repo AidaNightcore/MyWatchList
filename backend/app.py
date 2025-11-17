@@ -1,21 +1,14 @@
-import redis
 from flask import Flask, jsonify
 from flask_jwt_extended import JWTManager
 from flask_cors import CORS
 from flask_migrate import Migrate
 from api.common.database import db, init_db
-<<<<<<< HEAD
 from api.media.routes import media_bp
-=======
-from api.media.routes import media_bp, admin_bp
->>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
 from api.user.models import User
 from config import Config
 import logging
-from api import create_app
 
 
-<<<<<<< HEAD
 def create_app():
     # Initialize Flask app
     app = Flask(__name__)
@@ -107,11 +100,9 @@ def create_app():
 
     return app
 
-=======
->>>>>>> 518dbed54349b4ed9d2f886c3f6b3a0da66c707c
 
 # Create application instance
-app = create_app(Config)
+app = create_app()
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
